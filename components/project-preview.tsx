@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
+import { assetPath } from "@/lib/site";
 import { Arrow } from "./icons";
 
 export function ProjectPreview({ project }: { project: Project }) {
@@ -16,7 +17,7 @@ export function ProjectPreview({ project }: { project: Project }) {
       >
         {project.image && (
           <Image
-            src={project.image}
+            src={assetPath(project.image)}
             alt=""
             width={project.imageWidth}
             height={project.imageHeight}

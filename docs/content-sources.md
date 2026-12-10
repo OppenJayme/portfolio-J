@@ -65,3 +65,7 @@ All nine standalone Folium exports were downloaded from the crime-analysis repos
 - DataCamp: original logomark from the organization's repository, https://github.com/datacamp/datacamp-light/blob/master/src/images/datacamp-logo.svg.
 
 These identify the listed employer, university, and credential provider. They are not client or endorsement badges.
+
+## Live BioSphere review
+
+Opened `https://biosphere.dcism.org/` in Chromium on 11 December 2026. The public frontend provides museum collection browsing, a gallery, visit information, an about page, and an inquiry page. The portfolio supporting-project link now opens this live frontend. Curator functions are described as requiring authorized access; no login was attempted and no protected features were exposed. The live frontend itself was not modified.

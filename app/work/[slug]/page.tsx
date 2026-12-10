@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/projects";
-import { siteUrl } from "@/lib/site";
+import { assetPath, siteUrl } from "@/lib/site";
 import { ProjectImage } from "@/components/project-image";
 import { ReportingSheet } from "@/components/reporting-sheet";
 import { Arrow } from "@/components/icons";
@@ -23,14 +23,16 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.summary,
-    ...(siteUrl ? { alternates: { canonical: `/work/${slug}` } } : {}),
+    ...(siteUrl
+      ? { alternates: { canonical: `${siteUrl}/work/${slug}/` } }
+      : {}),
     openGraph: {
       title: project.title,
       description: project.summary,
       type: "article",
       images: [
         {
-          url: project.image || "/images/social-preview.png",
+          url: assetPath(project.image || "/images/social-preview.png"),
           alt: project.imageAlt || project.title,
         },
       ],
@@ -145,7 +147,7 @@ export default async function ProjectPage({
           {project.source && (
             <a
               className="text-link"
-              href={project.source}
+              href={assetPath(project.source)}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -210,14 +212,14 @@ export default async function ProjectPage({
                   </summary>
                   <iframe
                     title={map.title}
-                    src={map.path}
+                    src={assetPath(map.path)}
                     loading="lazy"
                     sandbox="allow-scripts"
                     referrerPolicy="no-referrer"
                   />
                   <a
                     className="text-link"
-                    href={map.path}
+                    href={assetPath(map.path)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -239,7 +241,7 @@ export default async function ProjectPage({
                 Source:{" "}
                 <a
                   href={
-                    project.source ||
+                    (project.source ? assetPath(project.source) : undefined) ||
                     `${project.repository}/blob/main/README.md`
                   }
                   target="_blank"

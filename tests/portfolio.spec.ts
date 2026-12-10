@@ -179,3 +179,26 @@ test("narrow screens and reduced motion remain usable", async ({ page }) => {
     ).toBe("auto");
   }
 });
+
+test("contact calls to action reach working contact choices and BioSphere opens the public site", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Get in touch", exact: true }).click();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect(
+    page.getByRole("link", { name: "Write in Gmail" }),
+  ).toHaveAttribute("href", /mail\.google\.com.*jaymekyerivan%40gmail\.com/);
+  await expect(
+    page.getByRole("link", { name: "Connect on LinkedIn" }),
+  ).toHaveAttribute("href", /linkedin\.com/);
+  await expect(
+    page.getByRole("link", { name: /BioSphere museum system/ }),
+  ).toHaveAttribute("href", "https://biosphere.dcism.org/");
+  if (testInfo.project.name === "desktop") {
+    await page.goto("/work/adventure-works-sales");
+    await page.getByRole("link", { name: /Let.s talk/ }).click();
+    await expect(page).toHaveURL(/\/#contact$/);
+    await expect(page.locator("#contact")).toBeInViewport();
+  }
+});

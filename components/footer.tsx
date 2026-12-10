@@ -26,6 +26,24 @@ export function Footer() {
               {site.email}
               <Arrow diagonal />
             </a>
+            <div className="contact-options">
+              <a
+                className="text-link"
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email)}&su=Portfolio%20inquiry`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Write in Gmail <Arrow diagonal />
+              </a>
+              <a
+                className="text-link"
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Connect on LinkedIn <Arrow diagonal />
+              </a>
+            </div>
             <p className="contact-location">
               Based in Cebu, Philippines. Open to remote opportunities
               worldwide.

@@ -11,6 +11,12 @@ export const site = {
   resume: null as string | null,
 };
 
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export function assetPath(path: string) {
+  return path.startsWith("/") ? `${basePath}${path}` : path;
+}
+
 // No invented deployment URL: canonical metadata appears once a real URL is set.
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||

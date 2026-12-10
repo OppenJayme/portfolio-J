@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { assetPath } from "@/lib/site";
 import { useId, useRef } from "react";
 
 export function ProjectImage({
@@ -28,7 +29,7 @@ export function ProjectImage({
         aria-label="Enlarge project image"
       >
         <Image
-          src={src}
+          src={assetPath(src)}
           alt={alt}
           width={width}
           height={height}
@@ -56,7 +57,7 @@ export function ProjectImage({
             </button>
           </form>
           <Image
-            src={src}
+            src={assetPath(src)}
             alt={alt}
             width={width}
             height={height}

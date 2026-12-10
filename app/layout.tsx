@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { site, siteUrl } from "@/lib/site";
+import { assetPath, site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const manrope = localFont({
@@ -27,7 +27,9 @@ export const metadata: Metadata = {
   },
   description,
   authors: [{ name: site.fullName }],
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(
+    siteUrl ? new URL(siteUrl).origin : "http://127.0.0.1:3000",
+  ),
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -36,7 +38,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/images/social-preview.png",
+        url: assetPath("/images/social-preview.png"),
         width: 1200,
         height: 630,
         alt: "Ivan Jayme — Data Analyst, Business Intelligence & Reporting Automation",
@@ -47,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} — Data Analyst`,
     description,
-    images: ["/images/social-preview.png"],
+    images: [assetPath("/images/social-preview.png")],
   },
 };
 

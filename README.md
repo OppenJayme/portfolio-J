@@ -1,6 +1,6 @@
 # Ivan Jayme — Data Analytics Portfolio
 
-A personal portfolio centered on practical reporting automation, supported by seven detailed, accurately attributed case studies and nine original geographic map exports. Built in the existing `portfolio-J` repository; no deployment or Git push has been performed.
+A personal portfolio centered on practical reporting automation, supported by seven detailed, accurately attributed case studies and nine original geographic map exports. Built in the existing `portfolio-J` repository.
 
 ## Run locally
 
@@ -49,9 +49,13 @@ The only runtime dependencies are Next.js, React, and React DOM. Local fonts, CS
 3. An initials treatment is currently used for the personal section. The old portfolio is private, and its binary headshot was not available through the connected text-only GitHub tools or local Git credentials. Add an approved headshot if desired.
 4. Add WWTT screenshots only after they are sanitized and approved for public use. The current illustration contains no company records.
 
-## Hosting, when requested
+## GitHub Pages deployment
 
-The project is suitable for Vercel's Next.js Git integration. No hosting configuration or deployment is needed for local review. When a real domain or deployment URL is chosen, set `NEXT_PUBLIC_SITE_URL` in the hosting environment and rebuild. The production Vercel URL is also recognized through `VERCEL_PROJECT_PRODUCTION_URL`. Canonical URLs and sitemap entries deliberately stay unset without a verified public base URL.
+The deployment workflow in `.github/workflows/deploy-pages.yml` publishes a static export to `https://oppenjayme.github.io/portfolio-J/` on pushes to `main`, or when manually dispatched. GitHub Pages must use **GitHub Actions** as its publishing source. The workflow runs lint, builds the export, checks local links and assets, and uploads the `out/` directory through the official Pages actions. No deployment token is stored in the repository; the workflow uses GitHub's scoped token.
+
+The workflow sets `GITHUB_PAGES=true`, `NEXT_PUBLIC_BASE_PATH=/portfolio-J`, and `NEXT_PUBLIC_SITE_URL=https://oppenjayme.github.io/portfolio-J`. Those values enable static export, trailing slashes, public-file paths, canonical metadata, sitemap entries, and static image delivery. Normal `npm run dev` / `npm run build` commands retain the local server workflow at `/`. For another host or domain, change the public URL and base path together and rebuild. `node scripts/check-export.mjs` validates a static export using `NEXT_PUBLIC_BASE_PATH`.
+
+Contact calls to action lead to the contact section. Email, Gmail compose, and LinkedIn provide direct contact options without a form backend. BioSphere links to its live visitor-facing website; curator features require authorized access.
 
 Before publishing, confirm résumé/contact details, education status, credentials, public source-repository visibility, and the internship narrative. The brief supplies no certificate verification links or résumé, so the two named DataCamp credentials are presented as user-supplied claims without invented dates, badges, or verification URLs.
 

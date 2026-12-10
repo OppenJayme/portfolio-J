@@ -27,9 +27,9 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <a className="header-contact" href="mailto:jaymekyerivan@gmail.com">
+        <Link className="header-contact" href="/#contact">
           Let’s talk <Arrow diagonal />
-        </a>
+        </Link>
         <details className="mobile-nav">
           <summary>
             Menu <span aria-hidden="true">+</span>

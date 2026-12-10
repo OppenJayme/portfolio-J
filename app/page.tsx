@@ -5,10 +5,10 @@ import { Arrow } from "@/components/icons";
 import { ReportingSheet } from "@/components/reporting-sheet";
 import { ProjectPreview } from "@/components/project-preview";
 import { projects } from "@/lib/projects";
-import { site, siteUrl } from "@/lib/site";
+import { assetPath, site, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { alternates: { canonical: "/" } } : {}),
+  ...(siteUrl ? { alternates: { canonical: `${siteUrl}/` } } : {}),
 };
 
 export default function Home() {
@@ -34,7 +34,7 @@ export default function Home() {
             <a className="button button-primary" href="#work">
               Explore my work <Arrow />
             </a>
-            <a className="text-link" href={`mailto:${site.email}`}>
+            <a className="text-link" href="#contact">
               Get in touch <Arrow diagonal />
             </a>
           </div>
@@ -166,13 +166,17 @@ export default function Home() {
                 </Link>
               ))}
             <a
-              href="https://github.com/OppenJayme/biosphere-frontend"
+              href="https://biosphere.dcism.org/"
               target="_blank"
               rel="noopener noreferrer"
             >
               <span>
                 BioSphere museum system
-                <small>University capstone · Broader systems work</small>
+                <small>Live museum website · University capstone</small>
+                <span className="supporting-summary">
+                  Explore the public gallery, visit information, and inquiry
+                  pages. Curator tools require authorized access.
+                </span>
               </span>
               <Arrow diagonal />
             </a>
@@ -286,7 +290,7 @@ export default function Home() {
               Meet me on LinkedIn <Arrow diagonal />
             </a>
             {site.resume ? (
-              <a className="text-link" href={site.resume} download>
+              <a className="text-link" href={assetPath(site.resume)} download>
                 Download résumé <Arrow />
               </a>
             ) : (
@@ -315,7 +319,7 @@ export default function Home() {
               <p>Experience</p>
               <Image
                 className="brand-logo lexmark-logo"
-                src="/logos/lexmark.svg"
+                src={assetPath("/logos/lexmark.svg")}
                 alt="Lexmark"
                 width={1200}
                 height={237}
@@ -330,7 +334,7 @@ export default function Home() {
               <p>Education</p>
               <Image
                 className="brand-logo usc-logo"
-                src="/logos/usc.png"
+                src={assetPath("/logos/usc.png")}
                 alt="University of San Carlos"
                 width={586}
                 height={151}
@@ -345,7 +349,7 @@ export default function Home() {
               <p>Certifications</p>
               <Image
                 className="brand-logo datacamp-logo"
-                src="/logos/datacamp.svg"
+                src={assetPath("/logos/datacamp.svg")}
                 alt="DataCamp"
                 width={27}
                 height={36}

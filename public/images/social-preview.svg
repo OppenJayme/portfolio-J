@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f8f7f3"/>
+  <path d="M81 96v-17m13 17V66m13 30V53" stroke="#244d46" stroke-width="7"/>
+  <path d="M123 53v38c0 9-4 14-14 14" stroke="#244d46" stroke-width="3" fill="none"/>
+  <text x="147" y="91" font-family="Arial,sans-serif" font-size="25" font-weight="600" fill="#252b29">Ivan Jayme.</text>
+  <text x="78" y="239" font-family="Georgia,serif" font-size="91" fill="#252b29">Good decisions</text>
+  <text x="78" y="338" font-family="Georgia,serif" font-size="91" fill="#252b29">start with clear data.</text>
+  <path d="M80 397h1040" stroke="#dddcd4"/>
+  <text x="80" y="452" font-family="Arial,sans-serif" font-size="24" fill="#244d46">Data Analyst | Business Intelligence &amp; Reporting Automation</text>
+  <text x="80" y="528" font-family="Arial,sans-serif" font-size="19" fill="#626862">Cebu, Philippines. Open to opportunities worldwide.</text>
+</svg>

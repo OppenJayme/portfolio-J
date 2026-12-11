@@ -47,7 +47,7 @@ The only runtime dependencies are Next.js, React, and React DOM. Local fonts, CS
 - `public/Kyer_Ivan_Jayme_CV.pdf` is the supplied general CV, copied unchanged. `site.resume` points to it for the download link.
 - `public/images/ivan-jayme.png` is the original of the headshot supplied in chat, retrieved from the old portfolio and displayed with a CSS crop.
 - `site.onlineJobs` remains unset until the verified profile URL is available.
-- WWTT remains screenshot-free. Its process illustration contains no company records.
+- WWTT uses the supplied dashboard preview with all seven employee-name labels obscured in the published image. The unredacted source is not in the repository. See `docs/wwtt-redaction.md` for the editing prompt and checks.
 
 ## GitHub Pages deployment
 

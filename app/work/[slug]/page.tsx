@@ -239,6 +239,23 @@ export default async function ProjectPage({
               ))}
             </section>
           )}
+          {project.gallery && (
+            <section
+              className="case-gallery"
+              aria-label="Additional project visuals"
+            >
+              {project.gallery.map((figure) => (
+                <ProjectImage
+                  key={figure.src}
+                  src={figure.src}
+                  alt={figure.alt}
+                  width={figure.width}
+                  height={figure.height}
+                  caption={figure.caption}
+                />
+              ))}
+            </section>
+          )}
           <section id="outcome">
             <h2>The outcome</h2>
             <p>{project.outcome}</p>

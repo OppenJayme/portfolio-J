@@ -45,8 +45,10 @@ Shared header/footer, project preview, screenshot viewer, and one case-study tem
 
 ## Honesty
 
-The WWTT time comparison is approximately 180 to 5 minutes, reported by Ivan. Its graphic is a process illustration, never a company screenshot. Guided and competition work are labeled. Crime analysis is exploratory, with source and reproducibility caveats. No résumé download or OLJ link appears until a real asset or URL is configured.
+The WWTT time comparison is approximately 180 to 5 minutes, reported by Ivan. Its hero worksheet is a process illustration; the featured project now separately shows the owner's name-redacted dashboard preview. Guided and competition work are labeled. Crime analysis is exploratory, with source and reproducibility caveats. The supplied CV is downloadable; the OLJ link remains unset.
 
 ## Project and background additions
 
 Supporting case studies use an editorial list under the featured work, keeping the professional automation story first. SQL cleaning uses an authentic code excerpt rather than an invented dashboard. The LA page offers the nine working Folium outputs inside collapsed, sandboxed frames; this keeps external map scripts out of the initial reading experience. Employer, university, and credential-provider logos appear beside their labels at natural aspect ratios, using original colors. Lexmark retains the full wordmark on white. The existing palette and typography are unchanged.
+
+Supporting editorial rows now include uncropped visual thumbnails. On mobile the image spans the row before its description, preserving legibility. The WWTT feature uses the sanitized dashboard as evidence, with the time improvement beneath it. Case-study figures reuse the existing accessible enlargement viewer.

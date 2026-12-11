@@ -2,6 +2,13 @@ export type Project = {
   featured?: boolean;
   source?: string;
   live?: string;
+  gallery?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    caption: string;
+  }[];
   presentation?: string;
   code?: string;
   maps?: { title: string; path: string }[];
@@ -35,6 +42,13 @@ export const projects: Project[] = [
       "An Excel and Power Query workflow that took daily reporting from roughly three hours to five minutes during my Business Operations internship.",
     context: "Professional work · Lexmark/Xerox internship",
     tools: ["Excel", "Power Query", "VBA", "PivotTables"],
+    image: "/images/wwtt-dashboard-redacted.png",
+    imageWidth: 1596,
+    imageHeight: 986,
+    imageAlt:
+      "Name-redacted WWTT daily reporting dashboard showing previous and current ticket snapshots, movement categories, and geographic breakdowns.",
+    caption:
+      "Sanitized preview of the supplied WWTT dashboard. Employee-name labels have been obscured; the displayed KPI values match the supplied screenshot. This is a historical snapshot, not live company data.",
     highlight: {
       value: "3 hours → 5 min",
       label: "Approximate daily processing time",
@@ -72,7 +86,7 @@ export const projects: Project[] = [
     outcome:
       "Daily processing fell from approximately 180 minutes to approximately 5 minutes: about 175 minutes saved per run. These are my reported internship timings, rather than an independently audited benchmark.",
     limitations:
-      "This case study describes the workflow at a high level, supported by my CV and internship account. Company screenshots are unavailable; no internal ticket data, company systems, or workbook are published. The time graphic is an illustration based on my approximate reported timings.",
+      "This case study describes the workflow at a high level, supported by my CV and internship account. The dashboard preview was supplied for this portfolio and edited to obscure employee names. No underlying records, internal-system access, or workbook are published. Timings are approximate, and screenshot totals describe only the displayed historical snapshot.",
   },
   {
     slug: "adventure-works-sales",
@@ -314,13 +328,23 @@ export const projects: Project[] = [
     context:
       "Academic team project · Clarence Diangco, John Mark Gerozaga & Kyer Ivan Jayme",
     tools: ["Python", "Pandas", "Seaborn", "Excel", "Scikit-learn"],
-    image: "/images/ecommerce-trends.png",
-    imageWidth: 1424,
-    imageHeight: 586,
+    image: "/images/ecommerce-dashboard.png",
+    imageWidth: 2713,
+    imageHeight: 2096,
     imageAlt:
-      "Original e-commerce notebook chart comparing monthly revenue, order volume, and average order value, with the partial January 2024 period identified.",
+      "Original TaraBytes Excel sales dashboard with revenue, order count, return rate, category and regional comparisons, and a monthly revenue trend.",
     caption:
-      "Original output extracted from cell 38 of the team’s committed Group_11_Notebook.ipynb. Dataset figures describe an academic exercise.",
+      "Actual Dashboard worksheet from the team’s Group_11_Dashboard.xlsx, exported read-only through Excel. The saved layout, chart formatting, and current filter state are preserved. Dataset figures describe an academic exercise.",
+    gallery: [
+      {
+        src: "/images/ecommerce-trends.png",
+        width: 1424,
+        height: 586,
+        alt: "Original Python notebook chart comparing monthly revenue, order volume, and average order value, with the partial January 2024 period identified.",
+        caption:
+          "Additional analysis: original saved output from cell 38 of Group_11_Notebook.ipynb. This supplements the Excel dashboard with the team’s Python trend analysis.",
+      },
+    ],
     repository:
       "https://github.com/OppenJayme/ecommerce_sales_customer_insights",
     source:

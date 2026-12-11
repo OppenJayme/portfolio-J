@@ -6,7 +6,7 @@ Reviewed on 11 December 2026. Personal background and WWTT timings come from the
 
 ### WWTT Daily Reporting Automation
 
-Source: user's supplied requirements. Approximately 3 hours to 5 minutes; snapshots, ticket movements, new/existing categorization, pivot summaries, Excel and Power Query. No independent timing verification, source workbook, or authorized company screenshots were available. No confidential data has been included.
+Source: user's supplied requirements and CV. Approximately 3 hours to 5 minutes; snapshots, ticket movements, new/existing categorization, pivot summaries, Excel, Power Query, and VBA. The owner subsequently supplied a dashboard screenshot and requested name redaction before its portfolio use. Only the sanitized preview is included; no underlying records, workbook, or system access are published. Timings remain user-reported rather than independently audited.
 
 ### Adventure Works Executive Sales Report
 
@@ -41,7 +41,7 @@ Reviewed the notebook as well as the README. The committed PNG output from cell 
 - General CV supplied as `D:/AI job search/cv/Kyer_Ivan_Jayme_CV.pdf`, reviewed and copied unchanged to the public CV download.
 - Verified OnlineJobs.ph profile URL.
 - Supplied headshot matched visually to the original `public/ivan-photo.png` in the old Portfolio repository; the original was retrieved using the owner's existing Git authentication and reused without generative alteration.
-- WWTT screenshots are unavailable. The case study intentionally uses the process illustration only.
+- The owner subsequently supplied a WWTT dashboard screenshot. The published derivative obscures all seven employee-name labels; the unredacted image is not included.
 - Certificate verification links if desired; no additional credentials were inferred.
 - The CV states graduation is expected in January 2027; copy retains that status.
 
@@ -86,3 +86,11 @@ Cross-checked public author history and documentation, including:
 - Backend FAQ responses: https://github.com/OppenJayme/biosphere-backend/commit/68fc685fc96fbf345e96c81d75d3c09cd8c0ed6d
 
 The new BioSphere contribution case study links the public frontend and implementation documentation. Its image is a fresh capture of the public homepage only. Ownership is not treated as proof of full production acceptance; curator access, backend data, and protected screenshots are not included.
+
+## Dashboard preview update
+
+The WWTT redaction is described in `wwtt-redaction.md`. The displayed snapshot KPIs were checked against the supplied screenshot; the image is not used to infer any additional operational outcome.
+
+The e-commerce dashboard image is a native Excel export of the `Dashboard` worksheet from `Deliverables/Group_11_Dashboard.xlsx`. The workbook was opened read-only with external-link updates disabled and macros disabled, then closed without saving. The visible dashboard bounds were exported as a PDF and rendered with PDFium. Off-screen helper tables were excluded through the print area; no chart, metric, formatting, or filter was redesigned. Original chart number formats are retained. The saved Python trend plot remains a separate figure. The PDF renderer lives only in the ignored research directory and adds no website dependency.
+
+Supporting projects now show authentic available images on the home page. The SQL-only cleaning project shows its existing code excerpt rather than an invented dashboard. Existing Power BI dashboard screenshots remain unchanged.

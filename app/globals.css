@@ -101,17 +101,13 @@ h2 { font-family: var(--serif); font-size: 61px; font-weight: 400; letter-spacin
 .automation-copy .tool-list li { color: #d0dcd1; border-color: #698278; }
 .button-light { color: var(--teal); background: #f5f5e9; margin-top: 30px; }
 .button-light:hover { background: #dfe8de; }
-.automation-diagram { border-left: 1px solid #58746b; padding-left: 38px; display: flex; flex-direction: column; justify-content: center; }
-.time-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
-.time-comparison > div > span { display: block; color: #c3d3c5; font-size: 11px; }
-.time-comparison strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 105px; letter-spacing: -5px; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.time-comparison strong > span { font-family: var(--sans); font-size: 17px; letter-spacing: -.5px; padding-left: 5px; }
-.time-bar { height: 6px; background: #bacdb6; border-radius: 1px; margin-top: 3px; }
-.time-bar-after { width: 2.78%; min-width: 5px; }
-.automation-flow { display: grid; grid-template-columns: 1fr; justify-items: center; gap: 2px; font-size: 10px; line-height: 1.5; margin-top: 29px; }
-.automation-flow > span:not([aria-hidden]) { border: 1px solid #58746b; width: 100%; padding: 8px 12px; text-align: center; border-radius: 2px; }
-.automation-flow > span[aria-hidden] { color: #bacdb6; }
-.automation-diagram > p { color: #c3d3c5; font-size: 8px; margin-top: 19px; }
+.automation-evidence { align-self: center; min-width: 0; }
+.automation-evidence > a { display: block; background: #e5edf0; padding: 8px; border-radius: 3px; }
+.automation-evidence img { width: 100%; height: auto; }
+.automation-evidence > p { font-size: 9px; color: #c3d3c5; margin-top: 12px; }
+.automation-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; margin-top: 23px; border-top: 1px solid #58746b; padding-top: 18px; }
+.automation-result strong { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.2; }
+.automation-result span { font-size: 9px; color: #c3d3c5; }
 .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px 36px; margin-top: 50px; }
 .project-visual { position: relative; display: flex; align-items: center; justify-content: center; background: #e8ece3; padding: 32px; aspect-ratio: 1.5; border-radius: 4px; overflow: hidden; }
 .project-visual.manufacturing-downtime { background: #e9e5de; }
@@ -139,7 +135,10 @@ h2 { font-family: var(--serif); font-size: 61px; font-weight: 400; letter-spacin
 .more-work-intro h3 { font-family: var(--serif); font-size: 28px; line-height: 1.2; }
 .more-work-intro p { font-size: 12px; color: var(--muted); margin-top: 14px; max-width: 260px; }
 .more-work .supporting-projects { display: grid; gap: 0; }
-.supporting-projects > a { padding-block: 23px; border-bottom: 1px solid var(--stone); justify-content: space-between; }
+.more-work .supporting-projects > a { display: grid; grid-template-columns: 180px minmax(0, 1fr) 18px; gap: 24px; padding-block: 26px; border-bottom: 1px solid var(--stone); align-items: center; }
+.supporting-visual { display: flex; align-items: center; justify-content: center; min-width: 0; aspect-ratio: 1.45; overflow: hidden; background: #e8ece3; border-radius: 3px; padding: 10px; }
+.supporting-visual img { width: 100%; height: 100%; object-fit: contain; }
+.supporting-visual code { color: var(--teal); font-size: 8px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
 .supporting-projects > a:first-child { padding-top: 0; }
 .supporting-projects strong { display: block; font-family: var(--serif); font-size: 26px; font-weight: 450; line-height: 1.25; margin-top: 7px; }
 .supporting-projects .supporting-category { color: var(--teal); font-size: 10px; font-weight: 650; }
@@ -285,8 +284,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .capability-strip ul { gap: 20px; }
   .automation-feature { gap: 35px; padding: 39px; }
   .automation-copy h3 { font-size: 43px; }
-  .automation-diagram { padding-left: 28px; }
-  .time-comparison strong { font-size: 88px; }
   .expertise-layout { gap: 55px; }
   .about-section { gap: 65px; }
   .contact-top { gap: 65px; }
@@ -297,6 +294,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .case-automation { gap: 40px; padding: 35px; }
 }
 @media (max-width: 800px) {
+  .more-work .supporting-projects > a { grid-template-columns: 125px minmax(0, 1fr) 16px; gap: 16px; }
   .container { width: calc(100% - 48px); }
   .desktop-nav { margin-left: 0; gap: 21px; }
   .header-contact { display: none; }
@@ -326,9 +324,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .automation-feature { gap: 30px; padding: 32px; }
   .automation-copy h3 { font-size: 39px; }
   .automation-copy > p:not(.feature-context) { font-size: 12px; }
-  .time-comparison { gap: 13px; }
-  .time-comparison strong { font-size: 75px; }
-  .time-comparison strong > span { font-size: 12px; }
   .project-grid { gap: 40px 24px; }
   .project-visual { padding: 20px; }
   .project-description h3 { font-size: 28px; }
@@ -355,6 +350,9 @@ body:has(dialog[open]) { overflow: hidden; }
   .case-automation h2 { font-size: 46px; }
 }
 @media (max-width: 620px) {
+  .more-work .supporting-projects > a { grid-template-columns: minmax(0, 1fr) 18px; gap: 16px; }
+  .supporting-visual { grid-column: 1 / -1; aspect-ratio: 1.7; padding: 18px; }
+  .supporting-visual code { font-size: 11px; }
   .case-code { grid-template-columns: 1fr; padding: 24px 18px; }
   .case-code h2 { font-size: 36px; }
   .case-code pre { padding: 16px; font-size: 10px; }
@@ -404,12 +402,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .feature-context { margin-bottom: 20px; }
   .automation-copy h3 { font-size: 43px; }
   .automation-copy > p:not(.feature-context) { font-size: 12px; }
-  .automation-diagram { border-left: none; border-top: 1px solid #58746b; padding: 27px 0 0; }
-  .time-comparison { gap: 35px; }
-  .time-comparison strong { font-size: 91px; }
-  .time-comparison strong > span { font-size: 16px; }
-  .automation-flow { gap: 5px; }
-  .automation-diagram > p { font-size: 8px; }
   .project-grid { grid-template-columns: 1fr; gap: 35px; margin-top: 35px; }
   .project-visual { aspect-ratio: 1.5; padding: 23px; }
   .project-description { padding-top: 19px; }

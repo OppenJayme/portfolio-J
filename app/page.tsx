@@ -99,36 +99,24 @@ export default function Home() {
               Read the case study <Arrow />
             </Link>
           </div>
-          <div
-            className="automation-diagram"
-            aria-label="Daily reporting time fell from approximately 3 hours to 5 minutes"
-          >
-            <div className="time-comparison">
-              <div>
-                <span>Before</span>
-                <strong>
-                  3<span>hrs</span>
-                </strong>
-                <div className="time-bar time-bar-before" />
-              </div>
-              <div>
-                <span>After</span>
-                <strong>
-                  5<span>min</span>
-                </strong>
-                <div className="time-bar time-bar-after" />
-              </div>
+          <div className="automation-evidence">
+            <Link
+              href="/work/wwtt-reporting-automation"
+              aria-label="View the name-redacted WWTT dashboard case study"
+            >
+              <Image
+                src={assetPath(projects[0].image!)}
+                alt={projects[0].imageAlt!}
+                width={projects[0].imageWidth}
+                height={projects[0].imageHeight}
+                sizes="(max-width: 620px) 100vw, 520px"
+              />
+            </Link>
+            <p>Dashboard preview · Employee names redacted</p>
+            <div className="automation-result">
+              <strong>3 hours → 5 min</strong>
+              <span>Approximate daily reporting time</span>
             </div>
-            <div className="automation-flow">
-              <span>Daily snapshots</span>
-              <span aria-hidden="true">↓</span>
-              <span>Compare & categorize</span>
-              <span aria-hidden="true">↓</span>
-              <span>Reporting outputs</span>
-            </div>
-            <p>
-              Approximate timings. Process illustrated without company data.
-            </p>
           </div>
         </article>
         <div className="project-grid">
@@ -152,6 +140,19 @@ export default function Home() {
               .filter((project) => project.featured === false)
               .map((project) => (
                 <Link key={project.slug} href={`/work/${project.slug}`}>
+                  <span className="supporting-visual" aria-hidden="true">
+                    {project.image ? (
+                      <Image
+                        src={assetPath(project.image)}
+                        alt=""
+                        width={project.imageWidth}
+                        height={project.imageHeight}
+                        sizes="(max-width: 620px) 100vw, 180px"
+                      />
+                    ) : (
+                      <code>{project.code}</code>
+                    )}
+                  </span>
                   <span>
                     <small className="supporting-category">
                       {project.category}

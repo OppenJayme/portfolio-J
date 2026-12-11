@@ -134,6 +134,16 @@ export default async function ProjectPage({
               View repository <Arrow diagonal />
             </a>
           )}
+          {project.live && (
+            <a
+              className="text-link"
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit public website <Arrow diagonal />
+            </a>
+          )}
           {project.report && (
             <a
               className="text-link"

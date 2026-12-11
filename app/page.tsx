@@ -39,7 +39,7 @@ export default function Home() {
             </a>
           </div>
           <p className="hero-footnote">
-            Business intelligence & reporting automation
+            Seeking junior data analytics roles · Graduating January 2027
           </p>
         </div>
         <div className="hero-evidence">
@@ -90,7 +90,7 @@ export default function Home() {
             <ul className="tool-list">
               <li>Excel</li>
               <li>Power Query</li>
-              <li>Reporting automation</li>
+              <li>VBA</li>
             </ul>
             <Link
               className="button button-light"
@@ -165,21 +165,6 @@ export default function Home() {
                   <Arrow diagonal />
                 </Link>
               ))}
-            <a
-              href="https://biosphere.dcism.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>
-                BioSphere museum system
-                <small>Live museum website · University capstone</small>
-                <span className="supporting-summary">
-                  Explore the public gallery, visit information, and inquiry
-                  pages. Curator tools require authorized access.
-                </span>
-              </span>
-              <Arrow diagonal />
-            </a>
           </div>
         </div>
       </section>
@@ -265,9 +250,10 @@ export default function Home() {
             I like making complicated work a little more straightforward.
           </p>
           <p>
-            I’m an early-career analytics professional and a final-year BS
-            Information Technology student at the University of San Carlos in
-            Cebu.
+            I’m a BS Information Technology student at the University of San
+            Carlos in Cebu, graduating in January 2027. I’m seeking junior and
+            graduate-entry data analytics roles where I can build on real
+            reporting and automation experience.
           </p>
           <p>
             During my Business Operations internship at Lexmark/Xerox, I worked
@@ -280,6 +266,11 @@ export default function Home() {
             and an attendance and activity tracking app with Power Apps. I bring
             that same practical mindset to learning Power BI, SQL, and Python.
           </p>
+          <p>
+            My longer-term goal is data engineering. I’m building toward it
+            through SQL, Python, ETL, dimensional modeling, and the data
+            workflows behind reliable reporting.
+          </p>
           <div className="about-actions">
             <a
               className="text-link"
@@ -289,29 +280,27 @@ export default function Home() {
             >
               Meet me on LinkedIn <Arrow diagonal />
             </a>
-            {site.resume ? (
-              <a className="text-link" href={assetPath(site.resume)} download>
-                Download résumé <Arrow />
-              </a>
-            ) : (
-              <a
-                className="text-link"
-                href={`mailto:${site.email}?subject=R%C3%A9sum%C3%A9%20request`}
-              >
-                Request my résumé <Arrow diagonal />
-              </a>
-            )}
+            <a className="text-link" href={assetPath(site.resume)} download>
+              Download CV <Arrow />
+            </a>
           </div>
         </div>
         <div className="about-details">
           <div className="personal-note">
-            <div className="initials-mark" aria-hidden="true">
-              ij<span>.</span>
-            </div>
+            <Image
+              className="personal-portrait"
+              src={assetPath("/images/ivan-jayme.png")}
+              alt="Ivan Jayme"
+              width={1080}
+              height={1289}
+              sizes="(max-width: 620px) 104px, 132px"
+            />
             <div>
               <strong>Ivan Jayme</strong>
               <span>Cebu, Philippines</span>
-              <span>Open to work, wherever good data is needed.</span>
+              <span>
+                Junior data analytics · Building toward data engineering
+              </span>
             </div>
           </div>
           <div className="background-item">
@@ -342,7 +331,7 @@ export default function Home() {
             </div>
             <h3>BS Information Technology</h3>
             <span>University of San Carlos</span>
-            <p>Final-year student, nearing graduation</p>
+            <p>Expected graduation: January 2027</p>
           </div>
           <div className="background-item">
             <div className="background-label">

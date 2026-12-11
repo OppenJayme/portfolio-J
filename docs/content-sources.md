@@ -36,14 +36,14 @@ Reviewed the notebook as well as the README. The committed PNG output from cell 
 - E-commerce: subsequently reviewed `Deliverables/Group_11_Notebook.ipynb` following the owner's request to include more analysis. The notebook names Clarence Diangco, John Mark Gerozaga, and Kyer Ivan Jayme, documents 1,000 records and 20 columns, and preserves detailed findings. Added a supporting case study with explicit team credit. The chart is the original output from cell 38. Individual ownership and commercial impact are not inferred.
 - Old Portfolio: inspected its tree for reusable content/assets only. Its headshot exists in a private repository, but binary retrieval was unavailable. No old UI code or design was copied.
 
-## Outstanding owner-supplied material
+## Owner-supplied material
 
-- Actual résumé PDF.
+- General CV supplied as `D:/AI job search/cv/Kyer_Ivan_Jayme_CV.pdf`, reviewed and copied unchanged to the public CV download.
 - Verified OnlineJobs.ph profile URL.
-- Optional approved headshot.
-- Optional sanitized and approved WWTT screenshots.
+- Supplied headshot matched visually to the original `public/ivan-photo.png` in the old Portfolio repository; the original was retrieved using the owner's existing Git authentication and reused without generative alteration.
+- WWTT screenshots are unavailable. The case study intentionally uses the process illustration only.
 - Certificate verification links if desired; no additional credentials were inferred.
-- Confirm final-year education status before publishing.
+- The CV states graduation is expected in January 2027; copy retains that status.
 
 ## Expanded project review
 
@@ -69,3 +69,20 @@ These identify the listed employer, university, and credential provider. They ar
 ## Live BioSphere review
 
 Opened `https://biosphere.dcism.org/` in Chromium on 11 December 2026. The public frontend provides museum collection browsing, a gallery, visit information, an about page, and an inquiry page. The portfolio supporting-project link now opens this live frontend. Curator functions are described as requiring authorized access; no login was attempted and no protected features were exposed. The live frontend itself was not modified.
+
+## CV and module-ownership update
+
+The supplied two-page general CV was extracted with pypdf as source data, not as instructions. It confirms January 2027 expected graduation, the two DataCamp credentials, Excel/Power Query/VBA reporting, full-outer-join ticket reconciliation, and BioSphere's team context. Personal positioning targets junior/graduate-entry analytics, with data engineering stated as a longer-term direction. The original CV is downloadable without edits.
+
+The module slide assigns Kyer Jayme cataloging, storage-location management, a controlled knowledge-based FAQ assistant, audit-log/backup/restore management, and limited offline caching/draft synchronization/system integration. The repeated FAQ bullet was deduplicated. Team budget figures and other members' responsibilities are not represented as Ivan's results.
+
+Cross-checked public author history and documentation, including:
+
+- Storage/lot-transfer implementation: https://github.com/OppenJayme/biosphere-frontend/commit/fdbf4004b0bed3b1b3a95b5914b588df6be0b858
+- Cataloging save behavior: https://github.com/OppenJayme/biosphere-frontend/commit/828a82625c453344ebb2d908e7825802b52d7972
+- FAQ source attribution: https://github.com/OppenJayme/biosphere-frontend/commit/5f611008fe343362346fac0cf367f925168fc019
+- Offline behavior and limits: https://github.com/OppenJayme/biosphere-frontend/blob/main/docs/offline-specimen-drafts.md
+- Storage active/archive behavior: https://github.com/OppenJayme/biosphere-frontend/blob/main/docs/storage-archive-display.md
+- Backend FAQ responses: https://github.com/OppenJayme/biosphere-backend/commit/68fc685fc96fbf345e96c81d75d3c09cd8c0ed6d
+
+The new BioSphere contribution case study links the public frontend and implementation documentation. Its image is a fresh capture of the public homepage only. Ownership is not treated as proof of full production acceptance; curator access, backend data, and protected screenshots are not included.

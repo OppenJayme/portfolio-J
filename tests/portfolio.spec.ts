@@ -9,6 +9,7 @@ const slugs = [
   "layoffs-data-cleaning",
   "ecommerce-customer-insights",
   "pizza-sales-analysis",
+  "biosphere-museum-system",
 ];
 
 test("homepage presents work, working images, honest links, and an accessible layout", async ({
@@ -25,9 +26,20 @@ test("homepage presents work, working images, honest links, and an accessible la
     await expect(
       page.locator(`main a[href='/work/${slug}']`).first(),
     ).toBeAttached();
+  await expect(page.getByRole("link", { name: "Download CV" })).toHaveAttribute(
+    "href",
+    "/Kyer_Ivan_Jayme_CV.pdf",
+  );
+  await expect(page.getByRole("link", { name: "Download CV" })).toHaveAttribute(
+    "download",
+    "",
+  );
   await expect(
-    page.getByRole("link", { name: "Request my résumé" }),
-  ).toHaveAttribute("href", /^mailto:/);
+    page.getByRole("img", { name: "Ivan Jayme", exact: true }),
+  ).toBeAttached();
+  await expect(
+    page.getByText("Expected graduation: January 2027", { exact: true }),
+  ).toBeVisible();
   for (const brand of ["Lexmark", "University of San Carlos", "DataCamp"]) {
     await expect(
       page.getByRole("img", { name: brand, exact: true }),
@@ -193,8 +205,8 @@ test("contact calls to action reach working contact choices and BioSphere opens 
     page.getByRole("link", { name: "Connect on LinkedIn" }),
   ).toHaveAttribute("href", /linkedin\.com/);
   await expect(
-    page.getByRole("link", { name: /BioSphere museum system/ }),
-  ).toHaveAttribute("href", "https://biosphere.dcism.org/");
+    page.locator("main a[href='/work/biosphere-museum-system']"),
+  ).toBeAttached();
   if (testInfo.project.name === "desktop") {
     await page.goto("/work/adventure-works-sales");
     await page.getByRole("link", { name: /Let.s talk/ }).click();

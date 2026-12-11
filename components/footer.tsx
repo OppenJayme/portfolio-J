@@ -9,7 +9,7 @@ export function Footer() {
         <div className="contact-top">
           <div>
             <p className="availability">
-              <span /> Open to full-time & freelance work
+              <span /> Seeking junior data analytics opportunities
             </p>
             <h2>
               Have data.

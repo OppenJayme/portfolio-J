@@ -1,6 +1,7 @@
 export type Project = {
   featured?: boolean;
   source?: string;
+  live?: string;
   presentation?: string;
   code?: string;
   maps?: { title: string; path: string }[];
@@ -33,7 +34,7 @@ export const projects: Project[] = [
     summary:
       "An Excel and Power Query workflow that took daily reporting from roughly three hours to five minutes during my Business Operations internship.",
     context: "Professional work · Lexmark/Xerox internship",
-    tools: ["Excel", "Power Query", "PivotTables"],
+    tools: ["Excel", "Power Query", "VBA", "PivotTables"],
     highlight: {
       value: "3 hours → 5 min",
       label: "Approximate daily processing time",
@@ -43,7 +44,7 @@ export const projects: Project[] = [
     process: [
       {
         title: "Understand the daily comparison",
-        text: "Mapped the reporting workflow around daily data snapshots, identifying how newly opened records and existing tickets needed to be distinguished.",
+        text: "Reconciled daily ticket snapshots using full outer joins, ticket IDs, and opening-date rules to distinguish new, ongoing, and exited tickets.",
       },
       {
         title: "Build repeatable transformations",
@@ -51,7 +52,7 @@ export const projects: Project[] = [
       },
       {
         title: "Produce reporting outputs",
-        text: "Connected the transformed data to pivot summaries and reporting outputs, replacing a sequence of manual preparation steps with a repeatable workflow.",
+        text: "Built a VBA workflow to refresh queries and PivotTables, generate dashboards and email-ready summaries, and save dated exports. This replaced a sequence of manual preparation steps with a repeatable workflow.",
       },
     ],
     insights: [
@@ -71,7 +72,7 @@ export const projects: Project[] = [
     outcome:
       "Daily processing fell from approximately 180 minutes to approximately 5 minutes: about 175 minutes saved per run. These are my reported internship timings, rather than an independently audited benchmark.",
     limitations:
-      "This case study describes the workflow at a high level. No internal ticket data, company systems, workbook, or confidential screenshots are published. The time graphic is an illustration based on my reported timings. Sanitized screenshots can be added after review and authorization.",
+      "This case study describes the workflow at a high level, supported by my CV and internship account. Company screenshots are unavailable; no internal ticket data, company systems, or workbook are published. The time graphic is an illustration based on my approximate reported timings.",
   },
   {
     slug: "adventure-works-sales",
@@ -416,5 +417,75 @@ export const projects: Project[] = [
       "An Excel sales dashboard and a documented beginner SQL workflow. This supporting project shows the foundation behind my later reporting and BI work; it is not presented as original consulting experience.",
     limitations:
       "Based on the Data With Tony YouTube walkthrough, with my own explanations and formatting, as stated in the repository README. No independently verified commercial findings or business-impact metrics are claimed.",
+  },
+  {
+    slug: "biosphere-museum-system",
+    featured: false,
+    title: "From draft to museum catalog.",
+    category: "Database-backed systems & integration",
+    summary:
+      "My contribution to a team capstone: specimen cataloging, storage-location workflows, controlled FAQ responses, and limited offline draft synchronization for the USC Biological Museum.",
+    context: "Team capstone · Full-stack developer · Assigned module ownership",
+    tools: [
+      "Next.js",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL",
+      "Supabase",
+      "IndexedDB",
+    ],
+    image: "/images/biosphere-public.png",
+    imageWidth: 1440,
+    imageHeight: 1000,
+    imageAlt:
+      "BioSphere’s public USC Biological Museum website showing the museum introduction, navigation, and collection previews.",
+    caption:
+      "The live visitor-facing homepage. Curator cataloging, storage, and administrative workflows require authorized access and are not shown here.",
+    repository: "https://github.com/OppenJayme/biosphere-frontend",
+    source:
+      "https://github.com/OppenJayme/biosphere-frontend/blob/main/docs/offline-specimen-drafts.md",
+    live: "https://biosphere.dcism.org/",
+    highlight: {
+      value: "Catalog → storage",
+      label: "My focus within a team-built museum system",
+    },
+    problem:
+      "Museum records need consistent specimen information, clear storage locations, and traceable changes. BioSphere connects those curator workflows with a public museum website. My assigned modules focus on the structured records and system behavior behind that public experience.",
+    process: [
+      {
+        title: "Build cataloging and storage workflows",
+        text: "Co-developed searchable specimen records, taxonomy and input-validation workflows, and storage-location management. My commit history includes cataloging save behavior, storage hierarchy guidance, and guarded lot-transfer handling.",
+      },
+      {
+        title: "Keep limited offline work recoverable",
+        text: "Contributed device-local specimen caching and new text-only drafts, with synchronization on reconnect. The documented implementation retains failed drafts and uses a stable draft identifier for retries, while the backend remains responsible for authorization and accepted records.",
+      },
+      {
+        title: "Constrain FAQ answers to approved knowledge",
+        text: "Contributed the controlled knowledge-based FAQ assistant, including source attribution and clear referrals when an approved answer is unavailable. It is intended to answer from museum-approved material, rather than invent collection information.",
+      },
+      {
+        title: "Work within an explicit team allocation",
+        text: "The supplied module-ownership slide also assigns me audit-log and backup/restore management, plus system integration. That is responsibility scope; it is not a claim that every assigned feature has independent production acceptance. Other team members own inventory, reports, visits, access control, and exhibit/QR work.",
+      },
+    ],
+    insights: [
+      {
+        title: "Location history is part of data quality",
+        text: "Storage structure, archived locations, and movement references need consistent handling. My storage changes make active and historical views explicit without treating a visibility filter as an authorization rule.",
+      },
+      {
+        title: "Offline support needs a narrow boundary",
+        text: "The documented offline flow supports cached specimen-core viewing and new text-only drafts. It does not promise offline edits to existing records, media, storage quantities, reports, or administrative operations.",
+      },
+      {
+        title: "Reliable records connect this work to analytics",
+        text: "Searchable fields, validation, database relationships, and careful synchronization are foundations for useful reporting. This capstone complements my analytics work and longer-term interest in data engineering.",
+      },
+    ],
+    outcome:
+      "The public museum frontend is live and available to explore. My CV, module allocation, project documentation, and repository history support the contribution described here. Cataloging, storage, offline drafts, and controlled FAQ behavior are the implementation areas highlighted; no adoption numbers, business uplift, or independent acceptance of every assigned module are claimed.",
+    limitations:
+      "A collaborative university capstone, not a solo project or a museum client engagement claimed as independent work. Module ownership indicates assigned responsibility, while the linked documentation and commit history provide implementation evidence. Curator features remain protected; this portfolio does not provide credentials, internal records, or curator screenshots.",
   },
 ];

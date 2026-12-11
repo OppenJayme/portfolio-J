@@ -166,8 +166,7 @@ h2 { font-family: var(--serif); font-size: 61px; font-weight: 400; letter-spacin
 .about-intro > p:not(.section-kicker):not(.about-lead) { font-size: 13px; line-height: 1.95; color: var(--muted); margin-top: 18px; }
 .about-actions { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 30px; }
 .personal-note { display: flex; gap: 21px; align-items: center; padding-bottom: 26px; margin-bottom: 2px; }
-.initials-mark { background: #e4e8dc; color: var(--teal); width: 89px; height: 99px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 64px; letter-spacing: -3px; border-radius: 45px 45px 3px 3px; flex-shrink: 0; }
-.initials-mark > span { color: #75906c; }
+.personal-portrait { width: 132px; height: 154px; object-fit: cover; object-position: center 35%; border-radius: 4px; flex-shrink: 0; }
 .personal-note strong { display: block; font-size: 16px; font-weight: 650; }
 .personal-note div:last-child span { display: block; font-size: 10px; color: var(--muted); max-width: 220px; margin-top: 4px; }
 .background-item { border-top: 1px solid var(--stone); padding-block: 21px; }
@@ -345,7 +344,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .about-section { gap: 40px; padding-block: 75px; }
   .about-intro h2 { font-size: 58px; }
   .personal-note { gap: 14px; }
-  .initials-mark { width: 66px; height: 80px; font-size: 50px; }
+  .personal-portrait { width: 104px; height: 128px; }
   .contact-top { gap: 40px; }
   .contact-top h2 { font-size: 66px; }
   .footer-bottom { flex-wrap: wrap; gap: 20px; }
@@ -435,7 +434,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .about-intro .about-lead { font-size: 25px; }
   .about-actions { gap: 22px; }
   .personal-note { padding-bottom: 22px; gap: 20px; }
-  .initials-mark { width: 81px; height: 91px; font-size: 60px; }
   .site-footer { padding-block: 45px 25px; }
   .contact-top { grid-template-columns: 1fr; gap: 28px; padding-bottom: 40px; }
   .contact-top h2 { font-size: 67px; }

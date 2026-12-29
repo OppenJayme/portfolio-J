@@ -515,13 +515,34 @@ body:has(dialog[open]) { overflow: hidden; }
 .about-portrait { width: 144px; height: auto; margin-bottom: 22px; border-radius: 3px; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .automation-evidence img, .project-visual img {
+    .cover { view-timeline-name: --intro; }
+    .cover-pattern {
+      animation: contours-exit linear both;
+      animation-timeline: --intro;
+      animation-range: exit 15% exit 85%;
+    }
+    .cover-pattern[data-paused="true"] { animation: none; }
+    .automation-evidence img {
+      animation: dashboard-unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .automation-evidence a:focus-visible img { animation: none; }
+    .project-visual img {
       animation: image-arrival linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 85%;
     }
     .project-preview:hover .project-visual img { transform: none; }
   }
+}
+@keyframes contours-exit {
+  from { opacity: .30; }
+  to { opacity: .06; }
+}
+@keyframes dashboard-unfold {
+  from { clip-path: inset(0 12% 0 12%); translate: 0 28px; }
+  to { clip-path: inset(0); translate: 0; }
 }
 @keyframes image-arrival {
   from { opacity: .72; translate: 0 20px; }

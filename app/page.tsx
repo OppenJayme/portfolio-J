@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow } from "@/components/icons";
-import { ReportingSheet } from "@/components/reporting-sheet";
+import { DataField } from "@/components/data-field";
 import { ProjectPreview } from "@/components/project-preview";
 import { projects } from "@/lib/projects";
 import { assetPath, site, siteUrl } from "@/lib/site";
@@ -14,78 +13,31 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main id="main">
-      <section className="hero container" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="hero-intro">
-            <span className="status-dot" /> Data Analyst · Cebu, Philippines
-          </p>
-          <h1 id="hero-title">
-            Good decisions
-            <br />
-            start with
-            <br />
-            clear data.
-          </h1>
-          <p className="hero-description">
-            I’m Ivan. I build reports, dashboards, and automated workflows that
-            make business data easier to work with—and act on.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#work">
-              Explore my work <Arrow />
-            </a>
-            <a className="text-link" href="#contact">
-              Get in touch <Arrow diagonal />
-            </a>
+      <section className="cover" aria-labelledby="hero-title">
+        <div className="container cover-layout">
+          <div className="cover-copy">
+            <h1 id="hero-title">Ivan Jayme</h1>
+            <p className="cover-role">Data analyst based in Cebu, Philippines</p>
+            <p>I build dashboards and automate reporting. I’m looking for a junior analytics role and learning the data engineering behind reliable reports.</p>
+            <div className="cover-links">
+              <a className="text-link" href="#work">See my work</a>
+              <a className="text-link" href={assetPath(site.resume)} download>Download CV</a>
+            </div>
           </div>
-          <p className="hero-footnote">
-            Seeking junior data analytics roles · Graduating January 2027
-          </p>
-        </div>
-        <div className="hero-evidence">
-          <div className="sheet-backdrop" aria-hidden="true" />
-          <ReportingSheet />
-          <p className="hero-evidence-caption">
-            <span className="caption-line" /> Less time preparing. More time
-            understanding.
-          </p>
+          <DataField />
         </div>
       </section>
-
-      <div className="capability-strip">
-        <div className="container">
-          <p>From raw data to a useful answer.</p>
-          <ul>
-            <li>Excel & Power Query</li>
-            <li>Power BI & DAX</li>
-            <li>SQL</li>
-            <li>Python & Pandas</li>
-          </ul>
-        </div>
-      </div>
 
       <section
         className="work-section container"
         id="work"
         aria-labelledby="work-title"
       >
-        <div className="section-heading">
-          <div>
-            <p className="section-kicker">The work</p>
-            <h2 id="work-title">A closer look.</h2>
-          </div>
-          <p>
-            Real reporting experience.
-            <br />
-            Thoughtful analytics projects.
-            <br />
-            The thinking behind both.
-          </p>
-        </div>
+        <h2 id="work-title">Selected work</h2>
         <article className="automation-feature">
           <div className="automation-copy">
-            <p className="feature-context">From my Lexmark/Xerox internship</p>
             <h3>{projects[0].title}</h3>
+            <p className="feature-context">Lexmark/Xerox internship</p>
             <p>{projects[0].summary}</p>
             <ul className="tool-list">
               <li>Excel</li>
@@ -93,10 +45,10 @@ export default function Home() {
               <li>VBA</li>
             </ul>
             <Link
-              className="button button-light"
+              className="text-link"
               href="/work/wwtt-reporting-automation"
             >
-              Read the case study <Arrow />
+              Read the case study
             </Link>
           </div>
           <div className="automation-evidence">
@@ -109,14 +61,10 @@ export default function Home() {
                 alt={projects[0].imageAlt!}
                 width={projects[0].imageWidth}
                 height={projects[0].imageHeight}
-                sizes="(max-width: 620px) 100vw, 520px"
+                sizes="(max-width: 620px) 100vw, 780px"
               />
             </Link>
             <p>Dashboard preview · Employee names redacted</p>
-            <div className="automation-result">
-              <strong>3 hours → 5 min</strong>
-              <span>Approximate daily reporting time</span>
-            </div>
           </div>
         </article>
         <div className="project-grid">
@@ -129,7 +77,7 @@ export default function Home() {
         </div>
         <div className="more-work">
           <div className="more-work-intro">
-            <h3>More from my notebook</h3>
+            <h3>More projects</h3>
             <p>
               Data cleaning, customer analytics, and the projects that built the
               foundation.
@@ -163,7 +111,6 @@ export default function Home() {
                     </span>
                     <small>{project.context}</small>
                   </span>
-                  <Arrow diagonal />
                 </Link>
               ))}
           </div>
@@ -177,22 +124,10 @@ export default function Home() {
       >
         <div className="container expertise-layout">
           <div>
-            <p className="section-kicker">How I can help</p>
-            <h2 id="expertise-title">
-              Make your data
-              <br />
-              earn its place.
-            </h2>
-            <p className="section-intro">
-              Practical support from the first messy spreadsheet to the report
-              your team relies on.
-            </p>
+            <h2 id="expertise-title">Skills</h2>
           </div>
           <div className="expertise-list">
             <article>
-              <span className="expertise-symbol" aria-hidden="true">
-                ↳
-              </span>
               <div>
                 <h3>Reporting & automation</h3>
                 <p>
@@ -206,9 +141,6 @@ export default function Home() {
               </div>
             </article>
             <article>
-              <span className="expertise-symbol" aria-hidden="true">
-                ▥
-              </span>
               <div>
                 <h3>Business intelligence</h3>
                 <p>
@@ -222,9 +154,6 @@ export default function Home() {
               </div>
             </article>
             <article>
-              <span className="expertise-symbol" aria-hidden="true">
-                ⌕
-              </span>
               <div>
                 <h3>Data preparation & analysis</h3>
                 <p>
@@ -245,11 +174,7 @@ export default function Home() {
         aria-labelledby="about-title"
       >
         <div className="about-intro">
-          <p className="section-kicker">The person behind the reports</p>
-          <h2 id="about-title">Hi, I’m Ivan.</h2>
-          <p className="about-lead">
-            I like making complicated work a little more straightforward.
-          </p>
+          <h2 id="about-title">About me</h2>
           <p>
             I’m a BS Information Technology student at the University of San
             Carlos in Cebu, graduating in January 2027. I’m seeking junior and
@@ -279,31 +204,19 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Meet me on LinkedIn <Arrow diagonal />
-            </a>
-            <a className="text-link" href={assetPath(site.resume)} download>
-              Download CV <Arrow />
+              Meet me on LinkedIn
             </a>
           </div>
         </div>
         <div className="about-details">
-          <div className="personal-note">
-            <Image
-              className="personal-portrait"
-              src={assetPath("/images/ivan-jayme.png")}
-              alt="Ivan Jayme"
-              width={1080}
-              height={1289}
-              sizes="(max-width: 620px) 104px, 132px"
-            />
-            <div>
-              <strong>Ivan Jayme</strong>
-              <span>Cebu, Philippines</span>
-              <span>
-                Junior data analytics · Building toward data engineering
-              </span>
-            </div>
-          </div>
+          <Image
+            className="about-portrait"
+            src={assetPath("/images/ivan-jayme.png")}
+            alt="Ivan Jayme"
+            width={1080}
+            height={1289}
+            sizes="144px"
+          />
           <div className="background-item">
             <div className="background-label">
               <p>Experience</p>

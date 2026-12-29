@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { Arrow, Mark } from "./icons";
 
 export function Footer() {
   return (
@@ -9,22 +8,13 @@ export function Footer() {
         <div className="contact-top">
           <div>
             <p className="availability">
-              <span /> Seeking junior data analytics opportunities
+              Seeking junior data analytics opportunities
             </p>
-            <h2>
-              Have data.
-              <br />
-              Need clarity?
-            </h2>
+            <h2>Get in touch</h2>
           </div>
           <div className="contact-copy">
-            <p>
-              Looking for someone to simplify a reporting workflow, build a
-              dashboard, or make sense of your data? Let’s talk.
-            </p>
             <a className="email-link" href={`mailto:${site.email}`}>
               {site.email}
-              <Arrow diagonal />
             </a>
             <div className="contact-options">
               <a
@@ -33,7 +23,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Write in Gmail <Arrow diagonal />
+                Write in Gmail
               </a>
               <a
                 className="text-link"
@@ -41,7 +31,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Connect on LinkedIn <Arrow diagonal />
+                Connect on LinkedIn
               </a>
             </div>
             <p className="contact-location">
@@ -52,16 +42,14 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <Link className="wordmark" href="/">
-            <Mark />
-            <span>Ivan Jayme.</span>
+            Ivan Jayme
           </Link>
-          <p>Data Analyst. Practical by design.</p>
           <nav aria-label="Social links">
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn <Arrow diagonal />
+              LinkedIn
             </a>
             <a href={site.github} target="_blank" rel="noopener noreferrer">
-              GitHub <Arrow diagonal />
+              GitHub
             </a>
             {site.onlineJobs && (
               <a
@@ -69,7 +57,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                OnlineJobs.ph <Arrow diagonal />
+                OnlineJobs.ph
               </a>
             )}
           </nav>

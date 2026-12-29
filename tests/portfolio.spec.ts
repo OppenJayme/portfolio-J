@@ -20,7 +20,7 @@ test("homepage presents work, working images, honest links, and an accessible la
   await page.goto("/");
   await expect(page).toHaveTitle(/Ivan Jayme.*Data Analyst/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Good decisionsstart withclear data.",
+    "Ivan Jayme",
   );
   for (const slug of slugs)
     await expect(
@@ -77,7 +77,7 @@ test("homepage presents work, working images, honest links, and an accessible la
 test("the reporting comparison responds to clicks and keyboard input", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/work/wwtt-reporting-automation");
   const before = page.getByRole("button", { name: "Before automation" });
   const after = page.getByRole("button", { name: "With Power Query" });
   await expect(after).toHaveAttribute("aria-pressed", "true");
@@ -196,7 +196,12 @@ test("contact calls to action reach working contact choices and BioSphere opens 
   page,
 }, testInfo) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Get in touch", exact: true }).click();
+  if (testInfo.project.name === "mobile") {
+    await page.locator(".mobile-nav summary").click();
+    await page.getByRole("link", { name: "Contact", exact: true }).click();
+  } else {
+    await page.getByRole("link", { name: "Email me" }).click();
+  }
   await expect(page).toHaveURL(/#contact$/);
   await expect(
     page.getByRole("link", { name: "Write in Gmail" }),
@@ -209,7 +214,7 @@ test("contact calls to action reach working contact choices and BioSphere opens 
   ).toBeAttached();
   if (testInfo.project.name === "desktop") {
     await page.goto("/work/adventure-works-sales");
-    await page.getByRole("link", { name: /Let.s talk/ }).click();
+    await page.getByRole("link", { name: "Email me" }).click();
     await expect(page).toHaveURL(/\/#contact$/);
     await expect(page.locator("#contact")).toBeInViewport();
   }

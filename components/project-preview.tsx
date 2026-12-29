@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
 import { assetPath } from "@/lib/site";
-import { Arrow } from "./icons";
 
 export function ProjectPreview({ project }: { project: Project }) {
   return (
@@ -24,16 +23,12 @@ export function ProjectPreview({ project }: { project: Project }) {
             sizes="(max-width: 620px) 100vw, 580px"
           />
         )}
-        <span className="visual-link">
-          <Arrow diagonal />
-        </span>
       </Link>
       <div className="project-description">
         <p className="project-category">{project.category}</p>
         <h3>
           <Link href={`/work/${project.slug}`}>
             {project.title}
-            <Arrow diagonal />
           </Link>
         </h3>
         <p>{project.summary}</p>

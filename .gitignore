@@ -4,6 +4,8 @@ out/
 .env*
 !.env.example
 .research/
+.impeccable/
+.taste-skill/
 test-results/
 playwright-report/
 .playwright-mcp/

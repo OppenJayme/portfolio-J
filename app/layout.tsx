@@ -11,12 +11,6 @@ const manrope = localFont({
   display: "swap",
   weight: "200 800",
 });
-const newsreader = localFont({
-  src: "./fonts/newsreader-latin.woff2",
-  variable: "--font-newsreader",
-  display: "swap",
-  weight: "200 800",
-});
 const description =
   "Ivan Jayme is a Cebu-based Data Analyst focused on business intelligence and reporting automation. Explore Excel, Power Query, Power BI, SQL, and Python case studies.";
 
@@ -54,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f8f7f3",
+  themeColor: "#f7f8fc",
   colorScheme: "light",
 };
 
@@ -64,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${newsreader.variable}`}>
+    <html lang="en" className={manrope.variable}>
       <body id="top">
         <a className="skip-link" href="#main">
           Skip to content

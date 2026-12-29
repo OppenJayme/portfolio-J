@@ -1,13 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Arrow, Mark } from "./icons";
 
 const links = [
   { label: "Work", href: "/#work" },
-  { label: "Expertise", href: "/#expertise" },
+  { label: "Skills", href: "/#expertise" },
   { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
 ];
 
 export function Header() {
@@ -15,10 +13,7 @@ export function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link className="wordmark" href="/" aria-label="Ivan Jayme, home">
-          <Mark />
-          <span>
-            Ivan Jayme<span className="wordmark-dot">.</span>
-          </span>
+          Ivan Jayme
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => (
@@ -27,15 +22,15 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link className="header-contact" href="/#contact">
-          Let’s talk <Arrow diagonal />
+        <Link className="header-contact text-link" href="/#contact">
+          Email me
         </Link>
         <details className="mobile-nav">
           <summary>
             Menu <span aria-hidden="true">+</span>
           </summary>
           <nav aria-label="Mobile navigation">
-            {links.map((link) => (
+            {[...links, { label: "Contact", href: "/#contact" }].map((link) => (
               <Link
                 key={link.label}
                 href={link.href}

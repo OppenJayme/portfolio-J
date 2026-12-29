@@ -36,7 +36,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "wwtt-reporting-automation",
-    title: "A daily report. A working morning, reclaimed.",
+    title: "WWTT reporting automation",
     category: "Reporting automation",
     summary:
       "An Excel and Power Query workflow that took daily reporting from roughly three hours to five minutes during my Business Operations internship.",
@@ -90,7 +90,7 @@ export const projects: Project[] = [
   },
   {
     slug: "adventure-works-sales",
-    title: "An executive view of what drives sales.",
+    title: "Adventure Works sales report",
     category: "Business intelligence",
     summary:
       "A Power BI report connecting revenue, profitability, geography, and reseller performance in one executive view.",
@@ -145,7 +145,7 @@ export const projects: Project[] = [
   },
   {
     slug: "manufacturing-downtime",
-    title: "Finding where production time goes.",
+    title: "Manufacturing downtime analysis",
     category: "Operations analytics",
     summary:
       "An analysis of a soda bottling line that turns downtime records into a focused set of operational priorities.",
@@ -214,7 +214,7 @@ export const projects: Project[] = [
         path: `/visualizations/victim-${code}.html`,
       })),
     ],
-    title: "Giving complex incident data a structure.",
+    title: "Los Angeles crime data exploration",
     category: "Python & SQL exploration",
     summary:
       "Preparing Los Angeles crime records for demographic and geographic exploration with Python, dimensional modeling, and SQL Server tooling.",
@@ -271,7 +271,7 @@ export const projects: Project[] = [
   {
     slug: "layoffs-data-cleaning",
     featured: false,
-    title: "Reliable analysis starts with cleaner records.",
+    title: "Layoffs data cleaning",
     category: "SQL data cleaning",
     summary:
       "A MySQL cleaning workflow for a layoffs dataset: staging, duplicate detection, text standardization, dates, and missing values.",
@@ -321,7 +321,7 @@ export const projects: Project[] = [
   {
     slug: "ecommerce-customer-insights",
     featured: false,
-    title: "From sales trends to better follow-up questions.",
+    title: "E-commerce customer insights",
     category: "Python & customer analytics",
     summary:
       "A team business-analytics project exploring 1,000 e-commerce records through data profiling, sales trends, product mix, and customer attributes.",
@@ -393,7 +393,7 @@ export const projects: Project[] = [
   {
     slug: "pizza-sales-analysis",
     featured: false,
-    title: "A first sales-reporting workflow, end to end.",
+    title: "Pizza sales analysis",
     category: "SQL & Excel reporting",
     summary:
       "A guided sales-analysis project connecting MySQL queries with Excel pivot tables, charts, and a sales dashboard.",
@@ -445,7 +445,7 @@ export const projects: Project[] = [
   {
     slug: "biosphere-museum-system",
     featured: false,
-    title: "From draft to museum catalog.",
+    title: "BioSphere museum catalog",
     category: "Database-backed systems & integration",
     summary:
       "My contribution to a team capstone: specimen cataloging, storage-location workflows, controlled FAQ responses, and limited offline draft synchronization for the USC Biological Museum.",

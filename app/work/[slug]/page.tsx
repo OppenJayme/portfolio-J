@@ -111,6 +111,11 @@ export default async function ProjectPage({
           <ReportingSheet />
         </div>
       )}
+      {project.slug === "wwtt-reporting-automation" && (
+        <section className="reporting-comparison" aria-label="Reporting time comparison">
+          <ReportingSheet />
+        </section>
+      )}
       <div className="case-body">
         <aside className="case-sidebar">
           <div className="case-highlight">
@@ -131,7 +136,7 @@ export default async function ProjectPage({
               target="_blank"
               rel="noopener noreferrer"
             >
-              View repository <Arrow diagonal />
+              View repository
             </a>
           )}
           {project.live && (
@@ -141,7 +146,7 @@ export default async function ProjectPage({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Visit public website <Arrow diagonal />
+              Visit public website
             </a>
           )}
           {project.report && (
@@ -151,7 +156,7 @@ export default async function ProjectPage({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open report PDF <Arrow diagonal />
+              Open report PDF
             </a>
           )}
           {project.source && (
@@ -161,7 +166,7 @@ export default async function ProjectPage({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Review source file <Arrow diagonal />
+              Review source file
             </a>
           )}
           {project.presentation && (
@@ -171,7 +176,7 @@ export default async function ProjectPage({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open Canva presentation <Arrow diagonal />
+              Open Canva presentation
             </a>
           )}
         </aside>
@@ -233,7 +238,7 @@ export default async function ProjectPage({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Open full map <Arrow diagonal />
+                    Open full map
                   </a>
                 </details>
               ))}
